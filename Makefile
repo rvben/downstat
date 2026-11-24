@@ -1,17 +1,17 @@
 .PHONY: build release test lint fmt check conformance clean install release-patch release-minor release-major update-deps
 
 build:
-	cargo build
+	cargo build --locked
 
 release:
-	cargo build --release
+	cargo build --release --locked
 
 test:
-	cargo nextest run
+	cargo nextest run --locked
 
 lint:
 	cargo fmt -- --check
-	cargo clippy --all-targets -- -D warnings
+	cargo clippy --locked --all-targets -- -D warnings
 
 fmt:
 	cargo fmt

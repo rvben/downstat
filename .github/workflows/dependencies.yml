@@ -22,7 +22,7 @@ jobs:
       prepare-command: >-
         rustup toolchain install 1.100.0 --profile minimal --component clippy,rustfmt &&
         rustup default 1.100.0
-      validation-command: cargo fmt -- --check && cargo clippy --all-targets -- -D warnings && cargo test
+      validation-command: cargo fmt -- --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked
       fail-on-blocked: false
       branch: deps/upd
       commit-message: "chore(deps): weekly dependency update"
