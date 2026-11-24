@@ -1,4 +1,4 @@
-.PHONY: build release test test-network lint fmt check conformance clean install release-patch release-minor release-major update-deps
+.PHONY: build release test test-network lint lint-actions fmt check conformance clean install release-patch release-minor release-major update-deps
 
 build:
 	cargo build --locked
@@ -13,6 +13,9 @@ test:
 # upstream data, so they stay out of `make test` and the dependency gates.
 test-network:
 	cargo nextest run --locked --run-ignored ignored-only
+
+lint-actions:
+	uvx zizmor@1.33.1 --min-severity=medium .github/workflows/
 
 lint:
 	cargo fmt -- --check
