@@ -75,10 +75,13 @@ fn real_npm_downloads_parse() {
 }
 
 #[test]
+#[ignore = "queries live GitHub release data; run with `make test-network`"]
 fn real_github_release_downloads_parse() {
     // GitHub repo is derived from ripgrep's crates.io metadata.
     let Some(r) = single_registry(&["ripgrep", "--only", "github", "-o", "json"], "github") else {
         return;
     };
-    assert!(r["downloads"]["total"].as_u64().unwrap() > 1_000_000);
+    // Only the latest release's assets are summed, so the count is small right
+    // after a release; assert the shape, not a magnitude.
+    assert!(r["downloads"]["total"].as_u64().is_some());
 }

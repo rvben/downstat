@@ -1,4 +1,4 @@
-.PHONY: build release test lint fmt check conformance clean install release-patch release-minor release-major update-deps
+.PHONY: build release test test-network lint fmt check conformance clean install release-patch release-minor release-major update-deps
 
 build:
 	cargo build --locked
@@ -8,6 +8,11 @@ release:
 
 test:
 	cargo nextest run --locked
+
+# Tests that query live registries (marked #[ignore]); they depend on current
+# upstream data, so they stay out of `make test` and the dependency gates.
+test-network:
+	cargo nextest run --locked --run-ignored ignored-only
 
 lint:
 	cargo fmt -- --check
