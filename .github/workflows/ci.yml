@@ -58,10 +58,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
+  msrv:
+    name: Minimum Rust 1.90
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master # zizmor: ignore[ref-version-mismatch]
+        with:
+          toolchain: "1.90"  # rust-version in Cargo.toml
+      - name: Check the declared minimum Rust version
+        run: make msrv
+
   all-checks-passed:
     name: All checks passed
     runs-on: ubuntu-latest
-    needs: [lint, test, actions]
+    needs: [lint, test, actions, msrv]
     if: always()
     steps:
       - name: Verify all checks passed
